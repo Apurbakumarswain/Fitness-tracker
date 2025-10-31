@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Login/Signup Section -->
+<div id="authSection" class="floating-section show">
+  <div class="section-header">
+    <h2>🔒 Login / Sign Up</h2>
+  </div>
+  <div class="settings-option">
+    <label>👤 Username</label>
+    <input type="text" id="authUsername" placeholder="Enter username">
+  </div>
+  <div class="settings-option">
+    <label>🔑 Password</label>
+    <input type="password" id="authPassword" placeholder="Enter password">
+  </div>
+  <div class="settings-option">
+    <button id="signUpBtn">Sign Up</button>
+    <button id="loginBtn">Log In</button>
+  </div>
+  <small id="authMsg" style="color:red;"></small>
+</div>
+<!-- Welcome Pop-up -->
+<div id="welcomePopup" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 1000;
+  display: none;
+">
+  <span id="welcomeText"></span>
+</div>
+
+
+  <div class="container">
+
+    <!-- Greeting -->
+    <div id="greeting" class="greeting"></div>
+
+    <!-- Top-right hamburger menu -->
+    <div class="menu-container">
+      <div id="hamburger" class="hamburger">☰</div>
+      <div id="menuOptions" class="menu-options">
+        <button id="openNotepad">📝 Notepad</button>
+        <button id="openAlarm">⏰ Alarm</button>
+        <button id="openSettings">⚙️ Settings</button>
+      </div>
+    </div>
+
+    <!-- Chat section -->
+    <div class="chat-section">
+      <h1>🏋️ Fitness Chatbot</h1>
+      <div id="chatbox"></div>
+      <div class="input-area">
+        <input id="userInput" type="text" placeholder="Ask your fitness question...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <!-- Notepad Section -->
+    <div id="notepadSection" class="floating-section">
+      <div class="section-header">
+        <h3>📝 Notepad</h3>
+        <span class="close-btn" onclick="closeSection('notepadSection')">&times;</span>
+      </div>
+      <textarea id="noteInput" placeholder="Write your daily notes..."></textarea>
+      <button id="saveNoteBtn">Save Note</button>
+      <div id="savedNotes"></div>
+    </div>
+
+    <!-- Alarm Section -->
+    <div id="alarmSection" class="floating-section">
+      <div class="section-header">
+        <h3>⏰ Set Alarms</h3>
+        <span class="close-btn" onclick="closeSection('alarmSection')">&times;</span>
+      </div>
+      <input id="timeInput" type="time">
+      <select id="taskSelect">
+        <option>Breakfast</option>
+        <option>Exercise</option>
+        <option>Lunch</option>
+        <option>Dinner</option>
+      </select>
+      <button id="setAlarmBtn">Set Alarm</button>
+      <div id="alarmList"></div>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settingsSection" class="floating-section">
+      <div class="section-header">
+        <h2>⚙️ Settings</h2>
+        <button class="close-btn" onclick="closeSection('settingsSection')">✖</button>
+      </div>
+
+      <div class="settings-option">
+        <label>🌗 Theme Switch (Light/Dark)</label>
+        <select id="themeSwitch">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+
+      <div class="settings-option">
+        <label>🔔 Alarm Sound Selection</label>
+        <select id="alarmSoundSelect">
+          <option value="alarm1.mp3">Alarm 1</option>
+          <option value="alarm2.mp3">Alarm 2</option>
+          <option value="alarm3.mp3">Alarm 3</option>
+        </select>
+      </div>
+
+      <div class="settings-option">
+        <label>⏰ Time Format</label>
+        <select id="timeFormatSelect">
+          <option value="12">12-hour</option>
+          <option value="24">24-hour</option>
+        </select>
+      </div>
+
+      <div class="settings-option">
+        <label>🧹 Clear All Data</label>
+        <button id="clearDataBtn" class="clear-btn">Clear</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
